@@ -1,0 +1,108 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BigQuery Sales API",
+    "version": "1.0.0",
+    "description": "Query sales data from BigQuery. The table is located at `customgpt_table.sales_table` and contains columns: sale_id, store_id, market_id, sale_date, sales_amount."
+  },
+  "servers": [
+    {
+      "url": "https://bigquery-api-###.us-central1.run.app"
+    }
+  ],
+  "paths": {
+    "/query": {
+      "post": {
+        "summary": "Run SQL query on BigQuery sales table",
+        "operationId": "query_bigquery",
+        "description": "Execute a SQL query against the sales_table in BigQuery. Available columns: sale_id (int), store_id (int), market_id (int), sale_date (date), sales_amount (numeric). Always use the full table name: `customgpt_table.sales_table`",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "SQL query to execute. Must reference the full table name: `customgpt_table.sales_table`. Example: SELECT * FROM `customgpt_table.sales_table` WHERE sale_date >= '2025-01-01' LIMIT 10"
+                  }
+                },
+                "required": ["query"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful query response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "rowCount": {
+                      "type": "integer"
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "user": {
+                      "type": "string",
+                      "description": "Email of authenticated user"
+                    },
+                    "permissions": {
+                      "type": "object",
+                      "description": "User's data access permissions"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - missing query parameter"
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing OAuth token"
+          },
+          "500": {
+            "description": "Server error - query execution failed"
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "oauth2": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://bigquery-api-###.us-central1.run.app/oauth/authorize",
+            "tokenUrl": "https://bigquery-api-###.us-central1.run.app/oauth/token",
+            "scopes": {
+              "openid": "OpenID Connect",
+              "email": "Access user email",
+              "profile": "Access user profile"
+            }
+          }
+        }
+      }
+    }
+  }
+}

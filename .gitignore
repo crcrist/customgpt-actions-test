@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment variables (NEVER COMMIT THESE!)
+.env
+.env.local
+.env.production
+*.env
+
+# Credentials and secrets (NEVER COMMIT THESE!)
+*.key
+*.pem
+credentials.json
+service-account.json
+client_secret*.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Cloud Build
+.gcloudignore
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary files
+tmp/
+temp/
